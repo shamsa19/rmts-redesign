@@ -2,6 +2,7 @@ import { NavProvider, useNav } from './nav'
 import { screens } from './screens'
 import { useStore, DEMO_PATIENT_ID } from '../shared/store'
 import { setGloveReachable, useGloveReachable } from './demo'
+import { SheetLayer } from './components/sheet'
 import './app.css'
 
 /**
@@ -20,8 +21,12 @@ function Shell() {
   const nav = useNav()
   const Screen = screens[nav.route.name]
   return (
-    <div className="app-root">
-      <Screen key={nav.route.name + JSON.stringify(nav.route.params ?? {})} />
+    <div className="app-frame">
+      <SheetLayer>
+        <div className="app-root">
+          <Screen key={nav.route.name + JSON.stringify(nav.route.params ?? {})} />
+        </div>
+      </SheetLayer>
     </div>
   )
 }

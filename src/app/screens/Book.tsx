@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNav } from '../nav'
 import { useStore, DEMO_PATIENT_ID, DEMO_DOCTOR_ID } from '../../shared/store'
 import { Icon, TopBar, dowShort, fmtDay, toLocalIso } from '../components/ui'
+import { Sheet } from '../components/sheet'
 
 const AM = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30']
 const PM = ['14:00', '14:30', '15:00', '15:30']
@@ -16,6 +17,8 @@ export default function Book() {
   const nav = useNav()
   const { state, addAppointment } = useStore()
   const doctor = state.doctors.find((d) => d.id === DEMO_DOCTOR_ID)
+  // "Dr Sarah Saleh" → "Dr Saleh" (as in the confirmation design)
+  const doctorShort = doctor ? doctor.name.replace(/^(Dr)\s+\S+\s+/, '$1 ') : 'your doctor'
 
   // The week starting tomorrow (so the demo always shows upcoming days).
   const days = useMemo(() => {
@@ -91,22 +94,22 @@ export default function Book() {
       <div className="label">Afternoon</div>
       <div className="choices choices--2">{PM.map(slotBtn)}</div>
 
-      {!booked && (
-        <button className="btn btn--primary push sticky-cta" disabled={!slot} onClick={book}>
-          {chosen ? `Book ${chosen}` : 'Choose a time'}
-        </button>
-      )}
+      <button className="btn btn--primary push sticky-cta" disabled={!slot || !!booked} onClick={book}>
+        {chosen ? `Book ${chosen}` : 'Choose a time'}
+      </button>
+
       {booked && (
-        <>
-          <div className="banner banner--ok push" role="status" style={{ marginBottom: 12 }}>
-            <Icon.tick size={28} />
-            <div>
-              <div style={{ fontSize: 18, fontWeight: 700 }}>Booked</div>
-              <div style={{ fontSize: 15, fontWeight: 500 }}>{booked} with {doctor?.name ?? 'your doctor'}. We'll remind you the day before.</div>
-            </div>
+        <Sheet label="Appointment booked" grabber onDismiss={() => nav.reset('Home')}>
+          <div style={{ width: 76, height: 76, borderRadius: 38, background: 'var(--ok-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', alignSelf: 'center' }}>
+            <Icon.tick size={38} />
           </div>
-          <button className="btn btn--primary" style={{ height: 56, fontSize: 18, marginBottom: 28 }} onClick={() => nav.replace('Upcoming')}>See my appointments</button>
-        </>
+          <div className="center" role="status" style={{ fontSize: 24, fontWeight: 700, color: 'var(--ok-fg)' }}>Booked</div>
+          <div className="center" style={{ fontSize: 17, lineHeight: 1.45, color: '#334155', marginTop: -6 }}>
+            {booked} with {doctorShort}. We'll remind you the day before.
+          </div>
+          <button className="btn btn--primary" onClick={() => nav.replace('Upcoming')} autoFocus>See my appointments</button>
+          <button className="textbtn" onClick={() => nav.reset('Home')}>Done</button>
+        </Sheet>
       )}
     </div>
   )

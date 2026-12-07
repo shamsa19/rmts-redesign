@@ -47,19 +47,31 @@ export default function HowTo() {
       <TopBar title="Finger flex" />
       <GlovePill returnTo="HowTo" />
 
-      <div className="card" style={{ alignItems: 'center', padding: '18px 2px' }}>
-        <svg width="300" height="190" viewBox="0 0 300 190" fill="none" role="img" aria-label="Side view: finger bends down from straight to 45 degrees">
-          <rect x="14" y="70" width="130" height="46" rx="23" fill="#E3EEF9" stroke="#2E6DA4" strokeWidth="2.5" />
-          <rect x="40" y="82" width="34" height="22" rx="5" fill="#FFFFFF" stroke="#2E6DA4" strokeWidth="2" />
-          <circle cx="57" cy="93" r="4" fill="#16A34A" />
-          <line x1="150" y1="93" x2="242" y2="93" stroke="#CBD5E1" strokeWidth="36" strokeLinecap="round" />
-          <text x="196" y="60" fontSize="13" fill="#64748B" textAnchor="middle" fontWeight="600">straight</text>
-          <line x1="150" y1="93" x2="215" y2="158" stroke="#2E6DA4" strokeWidth="36" strokeLinecap="round" />
-          <circle cx="150" cy="93" r="9" fill="#FFFFFF" stroke="#2E6DA4" strokeWidth="2.5" />
-          <path d="M247 93 A97 97 0 0 1 229 148" stroke="#F59E0B" strokeWidth="3" strokeDasharray="6 5" />
-          <path d="M237 136l-8 13 14 0" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="272" y="128" fontSize="18" fill="#92400E" fontWeight="700" textAnchor="middle">45°</text>
-          <text x="150" y="184" fontSize="13" fill="#2E6DA4" textAnchor="middle" fontWeight="600">bend as far as comfortable</text>
+      <div className="card" style={{ alignItems: 'center', padding: '16px 12px 10px' }}>
+        <svg width="100%" viewBox="0 0 340 200" fill="none" role="img" aria-label="Side view of the hand in the glove: the fingers bend down from straight by about 45 degrees">
+          {/* faint outline behind the hand (resting position) */}
+          <path d="M44 58 H200 C226 58 244 70 252 92 L260 146" stroke="#94A3B8" strokeWidth="2" opacity="0.6" />
+          {/* dashed outline: finger held straight */}
+          <path d="M206 64 H300 C318 64 318 92 300 92 H232" stroke="#94A3B8" strokeWidth="2" strokeDasharray="6 5" />
+          <text x="268" y="52" fontSize="13" fill="#64748B" fontWeight="600" textAnchor="middle">straight</text>
+          {/* hand and forearm, fingers bent down */}
+          <path
+            d="M48 64 H204 C228 64 246 76 252 98 L262 150 C266 168 248 176 240 162 L230 120 C226 108 218 106 208 110 H48 C40 110 36 104 36 98 V76 C36 70 40 64 48 64 Z"
+            fill="#E3EEF9" stroke="#2E6DA4" strokeWidth="2.5" strokeLinejoin="round"
+          />
+          {/* thumb tucked under */}
+          <path d="M196 110 C196 130 222 136 238 124" fill="#E3EEF9" stroke="#2E6DA4" strokeWidth="2.5" strokeLinecap="round" />
+          {/* knuckle creases */}
+          <path d="M222 80 C228 86 230 92 229 98" stroke="#2E6DA4" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
+          <path d="M244 122 C250 124 254 128 255 132" stroke="#2E6DA4" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
+          {/* cuff with status light */}
+          <rect x="74" y="56" width="30" height="62" rx="7" fill="#FFFFFF" stroke="#2E6DA4" strokeWidth="2.5" />
+          <circle cx="89" cy="87" r="4.5" fill="#16A34A" />
+          {/* bend arrow */}
+          <path d="M312 98 Q310 136 284 162" stroke="#F59E0B" strokeWidth="3" strokeDasharray="6 5" strokeLinecap="round" />
+          <path d="M283 147 L283 164 L299 160" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="322" y="140" fontSize="18" fill="#92400E" fontWeight="700" textAnchor="middle">45°</text>
+          <text x="170" y="194" fontSize="14" fill="#2E6DA4" textAnchor="middle" fontWeight="600">Bend as far as comfortable</text>
         </svg>
       </div>
 

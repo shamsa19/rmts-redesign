@@ -137,3 +137,25 @@
 /* Primary action stays visible while the slot list scrolls */
 .sticky-cta { position: sticky; bottom: 16px; margin-bottom: 28px; box-shadow: 0 8px 24px rgba(27, 36, 48, 0.18); }
 .glovepill { align-self: flex-start; }
+
+/* ---- bottom sheets (booking confirmation, pairing failure) ---- */
+.app-frame { position: relative; height: 100%; overflow: hidden; }
+.sheet-host { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+.sheet-backdrop {
+  position: absolute; inset: 0; pointer-events: auto;
+  background: rgba(27, 36, 48, 0.45);
+  display: flex; align-items: flex-end;
+  animation: sheet-fade 0.2s ease-out;
+}
+.sheet {
+  width: 100%; max-height: 88%; overflow-y: auto;
+  background: #fff; border-radius: 28px 28px 0 0;
+  padding: 14px 24px 32px;
+  display: flex; flex-direction: column; gap: 14px;
+  animation: sheet-up 0.25s ease-out;
+}
+.sheet-grabber { width: 40px; height: 5px; border-radius: 3px; background: #e2e8f0; align-self: center; margin-bottom: 6px; }
+.textbtn { background: none; border: 0; cursor: pointer; align-self: center; padding: 10px 16px; font-size: 17px; font-weight: 600; color: var(--primary); }
+@keyframes sheet-fade { from { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet-backdrop { animation: none; } }

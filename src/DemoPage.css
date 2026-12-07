@@ -52,7 +52,7 @@
   position: relative;
 }
 
-.phone-screen > .app-root {
+.phone-screen .app-root {
   height: 100%;
   overflow-y: auto;
   padding-top: 54px; /* clear the notch / status bar */
