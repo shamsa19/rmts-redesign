@@ -35,7 +35,8 @@
 .btn--primary:hover { background: var(--primary-dark); }
 .btn--secondary { background: #fff; border: 1.5px solid #cbd5e1; color: var(--text); height: 56px; font-size: 18px; }
 .btn--danger { background: #b91c1c; color: #fff; }
-.btn:disabled { opacity: 0.5; cursor: default; }
+/* Disabled: solid grey, never see-through */
+.btn:disabled, .btn--primary:disabled:hover { opacity: 1; background: #e2e8f0; color: #64748b; cursor: default; }
 .linkbtn { background: none; border: 0; cursor: pointer; font-size: 17px; font-weight: 600; color: var(--primary); text-decoration: underline; padding: 8px; }
 .push { margin-top: auto; }
 
@@ -81,6 +82,8 @@
 .metric .value--none { color: #94a3b8; }
 .metric .when { font-size: 13px; color: #64748b; }
 .metric .pill { margin-top: auto; }
+/* "Tap to measure": full card width, centred, on one line */
+.metric .pill--none { align-self: stretch; justify-content: center; text-align: center; white-space: nowrap; padding: 6px 8px; }
 
 /* ---- bottom nav ---- */
 .bottomnav {
@@ -135,7 +138,15 @@
 .demo-controls button:hover { border-color: var(--primary); color: var(--primary); }
 
 /* Primary action stays visible while the slot list scrolls */
-.sticky-cta { position: sticky; bottom: 16px; margin-bottom: 28px; box-shadow: 0 8px 24px rgba(27, 36, 48, 0.18); }
+/* Solid action bar pinned to the bottom: the list scrolls behind it, never through it */
+.cta-bar {
+  position: sticky; bottom: 0; z-index: 2;
+  margin: 0 -20px; padding: 12px 20px 24px;
+  background: var(--bg); border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -6px 16px rgba(27, 36, 48, 0.06);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.cta-bar .hint { text-align: center; font-size: 15px; color: #64748b; }
 .glovepill { align-self: flex-start; }
 
 /* ---- bottom sheets (booking confirmation, pairing failure) ---- */

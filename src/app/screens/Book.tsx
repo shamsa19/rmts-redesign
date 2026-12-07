@@ -94,9 +94,12 @@ export default function Book() {
       <div className="label">Afternoon</div>
       <div className="choices choices--2">{PM.map(slotBtn)}</div>
 
-      <button className="btn btn--primary push sticky-cta" disabled={!slot || !!booked} onClick={book}>
-        {chosen ? `Book ${chosen}` : 'Choose a time'}
-      </button>
+      <div className="cta-bar push">
+        {!slot && <div className="hint">Pick a day and a time above</div>}
+        <button className="btn btn--primary" disabled={!slot || !!booked} onClick={book}>
+          {chosen ? `Book ${chosen}` : 'Book appointment'}
+        </button>
+      </div>
 
       {booked && (
         <Sheet label="Appointment booked" grabber onDismiss={() => nav.reset('Home')}>
