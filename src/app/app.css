@@ -1,0 +1,139 @@
+/* Patient app styles. Design from Project 2 (Figma / Claude Design), colours from shared/theme.css.
+   Every tap target is at least 48px; body text at least 17px (requirement 4.1). */
+
+.app-root {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 24px 32px;
+}
+.screen--nav { padding-bottom: 0; padding-left: 20px; padding-right: 20px; }
+
+/* ---- top bar ---- */
+.topbar { display: flex; align-items: center; gap: 12px; }
+.topbar h1 { margin: 0; font-size: 24px; font-weight: 700; }
+.iconbtn {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+
+/* ---- buttons ---- */
+.btn {
+  height: 60px; width: 100%; border: 0; border-radius: 16px; cursor: pointer;
+  font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn--primary { background: var(--primary); color: #fff; }
+.btn--primary:hover { background: var(--primary-dark); }
+.btn--secondary { background: #fff; border: 1.5px solid #cbd5e1; color: var(--text); height: 56px; font-size: 18px; }
+.btn--danger { background: #b91c1c; color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.linkbtn { background: none; border: 0; cursor: pointer; font-size: 17px; font-weight: 600; color: var(--primary); text-decoration: underline; padding: 8px; }
+.push { margin-top: auto; }
+
+/* ---- pills ---- */
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; align-self: flex-start; }
+.pill--ok { background: var(--ok-bg); color: var(--ok-fg); }
+.pill--low { background: var(--warn-bg); color: var(--warn-fg); }
+.pill--none { background: #e2e8f0; color: #334155; }
+.pill--bad { background: #fee2e2; color: #991b1b; }
+.pill .dot { width: 10px; height: 10px; border-radius: 5px; background: currentColor; display: inline-block; }
+.glovepill { height: 40px; padding: 0 14px; border: 0; cursor: pointer; font-size: 15px; }
+
+/* ---- cards ---- */
+.card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.card--row { flex-direction: row; align-items: center; gap: 14px; }
+.card--dashed { border-style: dashed; border-color: #94a3b8; }
+.card--tap { cursor: pointer; text-align: left; color: var(--text); font: inherit; width: 100%; }
+.card--tap:hover { border-color: var(--primary); }
+.muted { color: #64748b; font-size: 15px; }
+.label { font-size: 17px; font-weight: 600; color: #334155; }
+.badge { width: 36px; height: 36px; border-radius: 18px; background: var(--tint); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.badge--lg { width: 44px; height: 44px; border-radius: 22px; }
+.avatar { width: 48px; height: 48px; border-radius: 24px; background: var(--tint); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--primary); flex-shrink: 0; }
+
+/* ---- status banners ---- */
+.banner { border-radius: 16px; padding: 16px; display: flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 600; }
+.banner--ok { background: var(--ok-bg); border: 1.5px solid #16a34a; color: var(--ok-fg); }
+.banner--wait { background: var(--warn-bg); border: 1.5px solid #f59e0b; color: var(--warn-fg); }
+.banner--bad { background: #fee2e2; border: 1.5px solid #dc2626; color: #991b1b; }
+.banner--info { background: var(--tint); border: 1.5px solid var(--primary); color: var(--primary-dark); }
+.banner--col { flex-direction: column; align-items: center; gap: 8px; }
+
+/* ---- forms ---- */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 17px; font-weight: 600; }
+.field input { height: 56px; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 0 16px; font-size: 18px; background: #fff; }
+.field input:focus { outline: 3px solid rgba(46, 109, 164, 0.35); border-color: var(--primary); }
+
+/* ---- home grid ---- */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.metric { min-height: 150px; }
+.metric .value { font-size: 30px; font-weight: 700; }
+.metric .value--none { color: #94a3b8; }
+.metric .when { font-size: 13px; color: #64748b; }
+.metric .pill { margin-top: auto; }
+
+/* ---- bottom nav ---- */
+.bottomnav {
+  margin-top: auto; margin-left: -20px; margin-right: -20px; height: 84px;
+  background: #fff; border-top: 1.5px solid #e2e8f0;
+  display: flex; justify-content: space-around; align-items: center; padding-bottom: 10px;
+  position: sticky; bottom: 0;
+}
+.bottomnav button { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: #64748b; min-width: 72px; padding: 6px; }
+.bottomnav button.on { color: var(--primary); font-weight: 600; }
+
+/* ---- segmented control ---- */
+.seg { display: flex; background: #e2e8f0; border-radius: 999px; padding: 4px; }
+.seg button { flex: 1; height: 42px; border: 0; border-radius: 999px; background: transparent; color: #334155; font-size: 16px; font-weight: 600; cursor: pointer; }
+.seg button.on { background: var(--primary); color: #fff; }
+.seg--inline { align-self: flex-start; gap: 8px; }
+.seg--inline button { flex: none; padding: 0 18px; height: 40px; }
+
+/* ---- choice buttons (days, slots, intensity) ---- */
+.choices { display: grid; gap: 10px; }
+.choices--7 { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.choices--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choices--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.choice {
+  height: 56px; border-radius: 14px; border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+  font-size: 18px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0;
+}
+.choice.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.choice:disabled { background: #f1f5f9; border-color: #e2e8f0; color: #94a3b8; cursor: default; text-decoration: line-through; }
+.choice--day { height: 68px; }
+.choice--day .dow { font-size: 12px; font-weight: 600; }
+.choice--day .num { font-size: 20px; font-weight: 700; }
+/* Project 3 fix: slot buttons are 64px tall, two per row, with 12px spacing (was 56px, three per row). */
+.choice--slot { height: 64px; font-size: 20px; }
+
+/* ---- lists ---- */
+.steps { margin: 0; padding: 0 0 0 26px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.4; }
+
+/* ---- misc ---- */
+.center { text-align: center; }
+.big { font-size: 44px; font-weight: 700; line-height: 1; }
+.progress { width: 100%; height: 10px; border-radius: 5px; background: #bbf7d0; overflow: hidden; }
+.progress > div { height: 10px; background: #16a34a; transition: width 0.9s linear; }
+.tick-circle { width: 180px; height: 180px; border-radius: 90px; background: var(--ok-bg); border: 4px solid #16a34a; display: flex; align-items: center; justify-content: center; }
+.vib-btn { height: 120px; font-size: 26px; flex-direction: column; gap: 4px; box-shadow: 0 10px 30px rgba(46, 109, 164, 0.3); }
+.vib-btn--stop { box-shadow: 0 10px 30px rgba(185, 28, 28, 0.3); }
+.vib-btn small { font-size: 17px; font-weight: 500; opacity: 0.9; }
+
+/* ---- demo controls (outside the phone, for the presenter) ---- */
+.demo-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 12px 0 0; font-size: 13px; color: #64748b; }
+.demo-controls button { font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
+.demo-controls button:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Primary action stays visible while the slot list scrolls */
+.sticky-cta { position: sticky; bottom: 16px; margin-bottom: 28px; box-shadow: 0 8px 24px rgba(27, 36, 48, 0.18); }
+.glovepill { align-self: flex-start; }

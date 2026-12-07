@@ -10,8 +10,9 @@ import Book from './Book'
 import Upcoming from './Upcoming'
 import Vibration from './Vibration'
 import UnderDevelopment from './UnderDevelopment'
+import type { ScreenName } from '../nav'
 
-export const screens = {
+export const screens: Record<ScreenName, () => React.ReactElement> = {
   Login,
   GetAccount,
   Pair,
@@ -24,6 +25,5 @@ export const screens = {
   Upcoming,
   Vibration,
   UnderDevelopment,
-} as const
-
-export type ScreenName = keyof typeof screens
+}
+export type { ScreenName }

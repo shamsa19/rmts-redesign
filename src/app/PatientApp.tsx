@@ -1,31 +1,46 @@
-import { useState } from 'react'
-import { screens, type ScreenName } from './screens'
+import { NavProvider, useNav } from './nav'
+import { screens } from './screens'
+import { useStore, DEMO_PATIENT_ID } from '../shared/store'
+import { setGloveReachable, useGloveReachable } from './demo'
+import './app.css'
 
 /**
  * Patient mobile app (owner: Sham).
- * Navigation is local state for now; the dev picker below is temporary.
+ * Renders the current screen of the in-app navigation stack.
  */
 export default function PatientApp() {
-  const [screen, setScreen] = useState<ScreenName>('Login')
-  const Screen = screens[screen]
+  return (
+    <NavProvider>
+      <Shell />
+    </NavProvider>
+  )
+}
 
+function Shell() {
+  const nav = useNav()
+  const Screen = screens[nav.route.name]
   return (
     <div className="app-root">
-      <Screen />
-      <DevPicker value={screen} onChange={setScreen} />
+      <Screen key={nav.route.name + JSON.stringify(nav.route.params ?? {})} />
     </div>
   )
 }
 
-function DevPicker({ value, onChange }: { value: ScreenName; onChange: (s: ScreenName) => void }) {
+/**
+ * Presenter controls for the classroom demo. Rendered OUTSIDE the phone frame by DemoPage.
+ * - Glove reachable: whether "Pair now" succeeds or shows the failure screen.
+ * - Drop connection: simulates the glove disconnecting (tests the reconnect flow on a task screen).
+ * - Reset demo: restores the seed data (readings, appointments) and marks the glove as paired.
+ */
+export function AppDemoControls() {
+  const { updatePatient, resetDemo } = useStore()
+  const reachable = useGloveReachable()
   return (
-    <label style={{ display: 'block', padding: '0 24px 24px', fontSize: 14, opacity: 0.6 }}>
-      Dev: screen{' '}
-      <select value={value} onChange={(e) => onChange(e.target.value as ScreenName)}>
-        {(Object.keys(screens) as ScreenName[]).map((s) => (
-          <option key={s}>{s}</option>
-        ))}
-      </select>
-    </label>
+    <div className="demo-controls" aria-label="Demo controls">
+      <span>Demo:</span>
+      <button onClick={() => setGloveReachable(!reachable)}>Glove {reachable ? 'reachable ✓' : 'unreachable ✗'}</button>
+      <button onClick={() => updatePatient(DEMO_PATIENT_ID, { paired: false })}>Drop connection</button>
+      <button onClick={() => { resetDemo(); setGloveReachable(true) }}>Reset demo</button>
+    </div>
   )
 }

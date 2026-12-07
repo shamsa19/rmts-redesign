@@ -104,8 +104,8 @@ export function seedState(): StoreState {
         id: 'a1',
         patientId: DEMO_PATIENT_ID,
         doctorId: DEMO_DOCTOR_ID,
-        start: '2026-12-02T09:30', // Wed 2 Dec 09:30
-        status: 'pending',
+        start: '2026-12-16T11:00', // Wed 16 Dec 11:00
+        status: 'confirmed',
       },
     ],
   }
