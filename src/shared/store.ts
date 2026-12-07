@@ -46,6 +46,7 @@ export interface Patient {
   name: string
   doctorId: string
   /** Wearable/glove pairing state in the patient app */
+  phone?: string
   paired: boolean
 }
 
@@ -76,7 +77,7 @@ export interface StoreState {
 
 /* -------------------------------------------------------------- seed data */
 
-const STATE_VERSION = 1
+const STATE_VERSION = 2
 
 export const DEMO_DOCTOR_ID = 'd1'
 export const DEMO_PATIENT_ID = 'p1'
@@ -85,7 +86,9 @@ export function seedState(): StoreState {
   return {
     version: STATE_VERSION,
     doctors: [{ id: DEMO_DOCTOR_ID, name: 'Dr Sarah Saleh' }],
-    patients: [{ id: DEMO_PATIENT_ID, name: 'Sham A.', doctorId: DEMO_DOCTOR_ID, paired: true }],
+    patients: [{ id: DEMO_PATIENT_ID, name: 'Sham A.', doctorId: DEMO_DOCTOR_ID, paired: true, phone: '+90 555 010 0010' },
+      ...['Shams N.', 'Mariam S.', 'Leila N.'].map((name,i) => ({name, id:'p'+(i+2), doctorId: DEMO_DOCTOR_ID, paired:i<2})),
+    ],
     readings: [
       {
         id: 'r1',
@@ -100,6 +103,7 @@ export function seedState(): StoreState {
       },
     ],
     appointments: [
+      ...['09:00','10:00'].map((time,i) => ({id:'nov'+i,patientId:'p'+(i+1),doctorId:DEMO_DOCTOR_ID,start:'2026-11-18T'+time,status:'confirmed' as const})),
       {
         id: 'a1',
         patientId: DEMO_PATIENT_ID,
@@ -121,6 +125,13 @@ function loadState(): StoreState {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
       const parsed = JSON.parse(raw) as StoreState
+      if (parsed.version === 1) {
+        const seed = seedState()
+        return { ...parsed, version: STATE_VERSION,
+          patients: [...parsed.patients.map(p=>p.id==='p1'?{phone:'+90 555 010 0010',...p}:p), ...seed.patients.filter(p=>!parsed.patients.some(old=>old.id===p.id))],
+          appointments: [...parsed.appointments,...seed.appointments.filter(a=>a.id.startsWith('nov') && !parsed.appointments.some(old=>old.start===a.start && old.doctorId===a.doctorId))],
+        }
+      }
       if (parsed.version === STATE_VERSION) return parsed
     }
   } catch {
