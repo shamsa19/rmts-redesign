@@ -43,9 +43,11 @@ export default function HowTo() {
   }
 
   return (
-    <div className="screen" style={{ gap: 20 }}>
+    <div className="screen" style={{ gap: paired ? 20 : 16 }}>
       <TopBar title="Finger flex" />
-      <GlovePill returnTo="HowTo" />
+      {/* Connected: green pill. Not connected: the red box below says it instead (no duplicate pill),
+          so the whole screen fits without scrolling. */}
+      {paired && <GlovePill returnTo="HowTo" />}
 
       {/* Not connected: explain why first, before the instructions */}
       {!paired && (
@@ -94,7 +96,7 @@ export default function HowTo() {
 
       {/* Not connected: the action sits where Start normally is, so it is always in reach */}
       {!paired && (
-        <button className="btn btn--primary push sticky-cta" style={{ marginBottom: 0 }} onClick={() => nav.go('Pair', { returnTo: 'HowTo' })}>Reconnect glove</button>
+        <button className="btn btn--primary push" onClick={() => nav.go('Pair', { returnTo: 'HowTo' })}>Reconnect glove</button>
       )}
 
       {paired && phase === 'idle' && (
