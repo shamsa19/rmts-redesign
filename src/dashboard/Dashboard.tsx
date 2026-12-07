@@ -15,7 +15,7 @@ const archive:Record<string,Report>={
   p3:{at:'2026-11-15T16:20',status:'normal',metrics:[]}
 }
 const labels={low:'Low',high:'Caution',normal:'Normal',none:'No reading'}
-const badge=(s:MetricStatus)=><span className={'badge '+s}>{labels[s]}</span>
+const badge=(s:MetricStatus)=><span className={'reading-status '+s}>{labels[s]}</span>
 const stamp=(at:string)=>new Date(at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
 const digits=(v:string)=>v.replace(/\D/g,'').replace(/^0090|^90|^0/,'')
 export default function Dashboard(){
