@@ -113,9 +113,11 @@
 }
 .choice.on { background: var(--primary); border-color: var(--primary); color: #fff; }
 .choice:disabled { background: #f1f5f9; border-color: #e2e8f0; color: #94a3b8; cursor: default; text-decoration: line-through; }
-.choice--day { height: 68px; }
-.choice--day .dow { font-size: 12px; font-weight: 600; }
-.choice--day .num { font-size: 20px; font-weight: 700; }
+/* Day buttons: 4 per row (~80px wide, 76px tall) so they are easy to hit with stiff fingers */
+.choices--days { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.choice--day { height: 76px; gap: 2px; }
+.choice--day .dow { font-size: 15px; font-weight: 600; }
+.choice--day .num { font-size: 26px; font-weight: 700; line-height: 1.1; }
 /* Project 3 fix: slot buttons are 64px tall, two per row, with 12px spacing (was 56px, three per row). */
 .choice--slot { height: 64px; font-size: 20px; }
 

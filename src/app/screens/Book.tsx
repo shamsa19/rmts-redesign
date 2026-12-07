@@ -80,7 +80,7 @@ export default function Book() {
       </div>
 
       <div className="label">Choose a day</div>
-      <div className="choices choices--7">
+      <div className="choices choices--days">
         {days.map((d, i) => (
           <button key={i} className={`choice choice--day ${i === dayIdx ? 'on' : ''}`} onClick={() => { setDayIdx(i); setSlot(null); setBooked(null) }} aria-pressed={i === dayIdx}>
             <span className="dow">{dowShort(d)}</span>
