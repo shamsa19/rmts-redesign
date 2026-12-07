@@ -47,6 +47,16 @@ export default function HowTo() {
       <TopBar title="Finger flex" />
       <GlovePill returnTo="HowTo" />
 
+      {/* Not connected: explain why first, before the instructions */}
+      {!paired && (
+        <div className="banner banner--bad" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }} role="alert">
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+            <Icon.info stroke="#991B1B" /> Glove not connected
+          </div>
+          <div style={{ fontSize: 17, fontWeight: 500 }}>The app cannot measure without the glove. Reconnect and you will come back to this step.</div>
+        </div>
+      )}
+
       <div className="card" style={{ alignItems: 'center', padding: '16px 12px 10px' }}>
         <svg width="100%" viewBox="0 0 340 200" fill="none" role="img" aria-label="Side view of the hand in the glove: the fingers bend down from straight by about 45 degrees">
           {/* faint outline behind the hand (resting position) */}
@@ -82,14 +92,9 @@ export default function HowTo() {
       </ol>
       <div className="muted" style={{ marginTop: -8 }}>Stop if it hurts. The cuff light turns green while measuring.</div>
 
+      {/* Not connected: the action sits where Start normally is, so it is always in reach */}
       {!paired && (
-        <div className="banner banner--bad push" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }} role="alert">
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-            <Icon.info stroke="#991B1B" /> Glove not connected
-          </div>
-          <div style={{ fontSize: 16, fontWeight: 500 }}>The app cannot measure without the glove. Reconnect and you will come back to this step.</div>
-          <button className="btn btn--primary" style={{ height: 56 }} onClick={() => nav.go('Pair', { returnTo: 'HowTo' })}>Reconnect glove</button>
-        </div>
+        <button className="btn btn--primary push sticky-cta" style={{ marginBottom: 0 }} onClick={() => nav.go('Pair', { returnTo: 'HowTo' })}>Reconnect glove</button>
       )}
 
       {paired && phase === 'idle' && (
