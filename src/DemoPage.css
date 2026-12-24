@@ -1,9 +1,29 @@
 .demo {
   display: flex;
-  gap: 32px;
+  justify-content: center;
+  gap: 40px;
   height: 100vh;
-  padding: 24px;
+  /* On wide screens the phone and dashboard stay together in the middle */
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 24px 32px;
   overflow: hidden;
+}
+
+/* Phone + presenter controls */
+.phone-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* "/app" on its own: phone centred in the window */
+.phone-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
 }
 
 .demo-phone-col {

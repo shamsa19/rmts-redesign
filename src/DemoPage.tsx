@@ -1,4 +1,4 @@
-import PatientApp, { AppDemoControls } from './app/PatientApp'
+import PhoneFrame from './PhoneFrame'
 import Dashboard from './dashboard/Dashboard'
 import './DemoPage.css'
 
@@ -10,19 +10,20 @@ export default function DemoPage() {
   return (
     <div className="demo">
       <section className="demo-phone-col" aria-label="Patient mobile app">
-        <div>
-        <div className="phone">
-          <div className="phone-notch" aria-hidden="true" />
-          <div className="phone-screen">
-            <PatientApp />
-          </div>
-        </div>
-        <AppDemoControls />
-        </div>
+        <PhoneFrame />
       </section>
       <section className="demo-dashboard-col" aria-label="Doctor dashboard">
         <Dashboard />
       </section>
+    </div>
+  )
+}
+
+/** "/app" — the patient app on its own, centred in the phone frame (for a second browser tab). */
+export function AppOnlyPage() {
+  return (
+    <div className="phone-page">
+      <PhoneFrame />
     </div>
   )
 }
