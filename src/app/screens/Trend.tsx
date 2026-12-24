@@ -95,7 +95,10 @@ export default function Trend() {
 
       <div className="center muted">Your doctor can see this trend too.</div>
 
-      <button className="btn btn--primary push" onClick={() => nav.replace('HowTo')}>Measure again</button>
+      <div className="push" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <button className="btn btn--primary" onClick={() => nav.reset('Home')}>Back to home</button>
+        <button className="textbtn" onClick={() => nav.replace('HowTo')}>Measure again</button>
+      </div>
     </div>
   )
 }
