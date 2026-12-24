@@ -34,6 +34,20 @@ interface Nav {
 
 const NavContext = createContext<Nav | null>(null)
 
+/** Where the back arrow goes when the history is empty. */
+const PARENT: Partial<Record<ScreenName, ScreenName>> = {
+  Pair: 'Login',
+  PairFailed: 'Pair',
+  GetAccount: 'Login',
+  UnderDevelopment: 'Home',
+  HowTo: 'Home',
+  Result: 'Home',
+  Trend: 'Result',
+  Book: 'Home',
+  Upcoming: 'Home',
+  Vibration: 'Home',
+}
+
 export function NavProvider({ children, initial = 'Login' }: { children: ReactNode; initial?: ScreenName }) {
   const [stack, setStack] = useState<Route[]>([{ name: initial }])
 
@@ -44,7 +58,13 @@ export function NavProvider({ children, initial = 'Login' }: { children: ReactNo
     setStack((s) => [...s.slice(0, -1), { name, params }])
   }, [])
   const back = useCallback(() => {
-    setStack((s) => (s.length > 1 ? s.slice(0, -1) : s))
+    setStack((s) => {
+      if (s.length > 1) return s.slice(0, -1)
+      // Nothing to go back to (e.g. Pair right after Log in, or a bottom-tab screen):
+      // go to the screen's natural parent instead of doing nothing.
+      const parent = PARENT[s[0].name]
+      return parent ? [{ name: parent }] : s
+    })
   }, [])
   const reset = useCallback((name: ScreenName) => setStack([{ name }]), [])
 
