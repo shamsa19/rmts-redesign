@@ -8,8 +8,8 @@ export default function Upcoming() {
   const { state } = useStore()
   const mine = state.appointments.filter((a) => a.patientId === DEMO_PATIENT_ID).sort((a, b) => (a.start < b.start ? -1 : 1))
   const nowIso = new Date().toISOString().slice(0, 16)
-  const upcoming = mine.filter((a) => a.start >= nowIso && a.status !== 'cancelled')
-  const past = mine.filter((a) => a.start < nowIso || a.status === 'cancelled')
+  const upcoming = mine.filter((a) => a.start >= nowIso)
+  const past = mine.filter((a) => a.start < nowIso)
   const doctorName = (id: string) => state.doctors.find((d) => d.id === id)?.name ?? 'Doctor'
   const initials = (name: string) => name.replace('Dr ', '').split(' ').map((s) => s[0]).join('').slice(0, 2).toUpperCase()
 
@@ -39,9 +39,17 @@ export default function Upcoming() {
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Icon.calendar size={20} stroke="#475569" />{fmtDateTime(a.start)}</div>
-          <span className={`pill ${a.status === 'confirmed' ? 'pill--ok' : 'pill--low'}`}>
-            {a.status === 'confirmed' ? 'Confirmed' : 'Pending – waiting for the clinic'}
-          </span>
+          {a.status === 'cancelled' ? (
+            <>
+              <span className="pill pill--bad">Not available</span>
+              <div style={{ fontSize: 17, color: '#334155' }}>The doctor can't see you at this time. Please choose another time.</div>
+              <button className="btn btn--secondary" onClick={() => nav.replace('Book')}>Book another time</button>
+            </>
+          ) : (
+            <span className={`pill ${a.status === 'confirmed' ? 'pill--ok' : 'pill--low'}`}>
+              {a.status === 'confirmed' ? 'Confirmed by the clinic' : 'Pending – waiting for the clinic'}
+            </span>
+          )}
         </div>
       ))}
 
